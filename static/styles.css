@@ -1,0 +1,261 @@
+/* ---------------------------------------------------------------------
+   Theme tokens. Dark is the default (unchanged from the original look);
+   [data-theme="light"] on <html> overrides every token for light mode.
+   Everything below this block consumes tokens via var(), never a literal
+   color, so the whole page (dashboard + login) reacts to the toggle.
+--------------------------------------------------------------------- */
+:root{
+  --ink:#e7eef8;         /* primary text */
+  --ink2:#c9d5e5;        /* secondary bright text (labels, table headers on dark chips) */
+  --muted:#8d9aae;       /* tertiary / helper text */
+  --canvas:#0a1019;      /* page background */
+  --canvas2:#0d1520;     /* sidebar background */
+  --surface:#101925;     /* card / panel background */
+  --surface2:#152131;    /* secondary surface (session badge, chips) */
+  --surface3:#0c1520;    /* inset background (inputs, thumbnails) */
+  --line:#243348;        /* borders */
+  --line2:#2b3a50;       /* secondary borders (inputs, buttons) */
+  --hover-bg:#142033;    /* nav / row hover */
+  --active-bg:#183154;   /* nav active state */
+  --accent:#4e91ff;
+  --accent-hover:#6aa4ff;
+  --accent-soft:#78aeff; /* accent-tinted text/icons */
+  --accent-bg:#1a304b;   /* accent-tinted chip backgrounds */
+  --green:#44d7a8;
+  --green-bg:#164c40;
+  --orange:#ffb454;
+  --orange-bg:#583d1b;
+  --red:#ff7185;
+  --red-bg:#5b2836;
+  --shadow:#0008;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+/* System preference (no explicit choice saved yet): only flips when the OS
+   is in light mode AND the page hasn't been given an explicit data-theme. */
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --ink:#0f172a;--ink2:#1f2937;--muted:#64748b;
+    --canvas:#f4f6fb;--canvas2:#ffffff;
+    --surface:#ffffff;--surface2:#f8fafc;--surface3:#eef2f7;
+    --line:#e2e8f0;--line2:#dbe3ee;
+    --hover-bg:#eef2f8;--active-bg:#dbe7fb;
+    --accent:#2f6fed;--accent-hover:#1d5be0;--accent-soft:#2f6fed;--accent-bg:#e5efff;
+    --green:#0f9d68;--green-bg:#e3faf1;
+    --orange:#b6740a;--orange-bg:#fff3dc;
+    --red:#dc3f5f;--red-bg:#ffe6ea;
+    --shadow:#0002;
+  }
+}
+
+/* Explicit choice (the toggle button) always wins over system preference. */
+:root[data-theme="light"]{
+  --ink:#0f172a;--ink2:#1f2937;--muted:#64748b;
+  --canvas:#f4f6fb;--canvas2:#ffffff;
+  --surface:#ffffff;--surface2:#f8fafc;--surface3:#eef2f7;
+  --line:#e2e8f0;--line2:#dbe3ee;
+  --hover-bg:#eef2f8;--active-bg:#dbe7fb;
+  --accent:#2f6fed;--accent-hover:#1d5be0;--accent-soft:#2f6fed;--accent-bg:#e5efff;
+  --green:#0f9d68;--green-bg:#e3faf1;
+  --orange:#b6740a;--orange-bg:#fff3dc;
+  --red:#dc3f5f;--red-bg:#ffe6ea;
+  --shadow:#0002;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-size:14px}
+
+.app-shell{display:flex;min-height:100vh}
+.sidebar{width:244px;position:fixed;inset:0 auto 0 0;background:var(--canvas2);border-right:1px solid var(--line);padding:28px 16px;display:flex;flex-direction:column}
+.brand{display:flex;gap:11px;align-items:center;color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.6px;padding:0 8px}
+.brand>span:nth-child(2)>span{color:var(--accent)}
+.brand small{display:block;font-size:8px;letter-spacing:1.25px;color:var(--muted);margin-top:2px}
+.brand-mark{height:33px;width:33px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#5da3ff,#3464d6);color:#fff;font-size:11px;letter-spacing:-1px;box-shadow:0 5px 15px #2551a844}
+.nav{margin-top:52px;display:grid;gap:5px}
+.nav-item{border:0;background:transparent;color:var(--muted);padding:12px 13px;border-radius:8px;text-align:left;font:inherit;font-weight:600;cursor:pointer}
+.nav-item span{width:25px;display:inline-block;color:var(--muted);font-size:17px}
+.nav-item:hover{background:var(--hover-bg);color:var(--ink)}
+.nav-item.active{background:var(--active-bg);color:var(--ink)}
+.nav-item.active span{color:var(--accent-soft)}
+.sidebar-footer{margin-top:auto;padding:15px 10px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.pulse,.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 12%,transparent)}
+.main{margin-left:244px;width:calc(100% - 244px);padding:31px 38px 48px;max-width:1680px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}
+.eyebrow{margin:0 0 5px;color:var(--muted);font-size:10px;letter-spacing:1.4px;font-weight:800}
+.topbar h1{margin:0;font-size:26px;letter-spacing:-.7px}
+.top-actions{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:12px}
+
+.primary,.secondary,.icon-button{border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.primary{padding:10px 15px;background:var(--accent);color:white;box-shadow:0 5px 13px #2b64c43c}
+.primary:hover{background:var(--accent-hover)}
+.secondary{background:var(--surface2);color:var(--ink2);border:1px solid var(--line2);padding:9px 13px}
+.icon-button{font-size:17px;background:transparent;color:var(--muted);padding:7px;border-radius:8px}
+.icon-button:hover{background:var(--hover-bg);color:var(--ink)}
+
+.status-banner{background:linear-gradient(90deg,#102c30,#132735);border:1px solid #1e4b50;border-radius:10px;min-height:62px;padding:13px 17px;display:flex;align-items:center;gap:11px;color:#dcf7ee}
+.status-banner small{display:block;color:#93b8b4;margin-top:2px}
+.banner-right{margin-left:auto;color:#91b1af;font-size:12px}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px;margin:20px 0}
+.metric-card,.panel,.camera-card{background:var(--surface);border:1px solid var(--line);border-radius:11px}
+.metric-card{min-height:151px;padding:18px;position:relative}
+.metric-card p{color:var(--muted);margin:12px 0 4px}
+.metric-card strong{font-size:29px;letter-spacing:-1px}
+.metric-card small{display:block;color:var(--muted);margin-top:5px}
+.metric-icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800}
+.blue{background:var(--accent-bg);color:var(--accent-soft)}
+.green{background:var(--green-bg);color:var(--green)}
+.orange{background:var(--orange-bg);color:var(--orange)}
+.red{background:var(--red-bg);color:var(--red)}
+.alert-card{border-color:var(--red)}
+
+.dashboard-grid{display:grid;grid-template-columns:.92fr 1.35fr;gap:17px}
+.panel{padding:20px}
+.panel-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.panel h2{font-size:15px;margin:0}
+.panel-header p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.text-button{border:0;background:transparent;color:var(--accent-soft);font-weight:700;cursor:pointer;font-size:12px}
+.camera-list,.activity-list{display:grid}
+.camera-row,.activity-row{display:flex;align-items:center;gap:11px;padding:13px 3px;border-top:1px solid var(--line)}
+.camera-row:first-child,.activity-row:first-child{border-top:0}
+.camera-indicator{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.camera-indicator.online{background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 8%,transparent)}
+.row-main{flex:1;min-width:0}
+.row-main strong{display:block;font-size:13px}
+.row-main small{display:block;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.tag{font-size:10px;font-weight:800;letter-spacing:.45px;padding:5px 7px;border-radius:5px}
+.tag.online,.tag.resolved{color:var(--green);background:var(--green-bg)}
+.tag.offline,.tag.new{color:var(--red);background:var(--red-bg)}
+.tag.alerted{color:var(--orange);background:var(--orange-bg)}
+
+.empty{padding:25px 4px;color:var(--muted);text-align:center}
+.view{display:none}
+.view.active{display:block}
+
+/* Which view a fresh login lands on depends on the account's role (an
+   ENROLLER must never see so much as a flash of any other page), and that
+   role is only known after the async /auth/session call resolves -- so the
+   whole shell stays hidden behind this loading state until then. */
+#bootLoading{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:var(--canvas);color:var(--muted)}
+body:not(.booting) #bootLoading{display:none}
+body.booting .app-shell{visibility:hidden}
+.section-actions{display:flex;justify-content:space-between;align-items:center;margin:3px 0 20px}
+.section-intro{color:var(--muted);margin:0}
+.filter-group{display:flex;gap:9px}
+select{background:var(--surface3);border:1px solid var(--line2);color:var(--ink2);border-radius:7px;padding:9px 30px 9px 10px;font:inherit}
+
+.table-panel{padding:0}
+.table-panel .panel-header{padding:20px 20px 0}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th{font-size:10px;color:var(--muted);text-align:left;letter-spacing:.8px;padding:14px 20px;border-bottom:1px solid var(--line)}
+td{padding:15px 20px;border-bottom:1px solid var(--line);color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--hover-bg)}
+.confidence{font-variant-numeric:tabular-nums}
+
+.camera-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.camera-card{padding:19px;min-height:181px}
+.camera-card-top{display:flex;justify-content:space-between}
+.camera-glyph{width:39px;height:39px;display:grid;place-items:center;border-radius:10px;background:var(--accent-bg);color:var(--accent-soft);font-size:21px}
+.camera-card h3{margin:15px 0 4px;font-size:16px}
+.camera-card p{margin:0;color:var(--muted)}
+.camera-meta{margin-top:18px;padding-top:13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);word-break:break-all}
+.camera-actions{margin-top:14px}
+.camera-actions .secondary{width:100%}
+.camera-actions .danger-link{display:block;margin-top:8px}
+
+.employee{display:flex;gap:10px;align-items:center}
+.avatar{width:29px;height:29px;border-radius:50%;background:linear-gradient(145deg,#516f9d,#284566);display:grid;place-items:center;font-size:11px;font-weight:800;color:#dceaff}
+.danger-link{border:0;background:transparent;color:var(--red);font:inherit;font-weight:700;cursor:pointer}
+
+.report-hero{border:1px solid #24466d;background:linear-gradient(120deg,#11294a,#13223b 55%,#17263b);border-radius:13px;padding:32px;display:flex;justify-content:space-between;align-items:center;color:#e7eef8}
+.report-hero h2{font-size:27px;margin:0 0 10px}
+.report-hero p:not(.eyebrow){color:#9baac0;max-width:560px;line-height:1.55;margin:0}
+.report-seal{width:90px;height:90px;border:1px solid #76a8ee;border-radius:50%;display:grid;place-content:center;text-align:center;color:#bcd7ff;font-size:23px;font-weight:800;line-height:.8}
+.report-seal small{font-size:8px;letter-spacing:1.4px}
+.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:19px}
+.report-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:21px;color:var(--ink);font:inherit;cursor:pointer;display:grid;gap:9px}
+.report-card:hover{border-color:var(--accent);background:var(--hover-bg)}
+.period-icon{width:38px;height:38px;border-radius:8px;background:var(--accent-bg);color:var(--accent-soft);display:grid;place-items:center;font-size:12px;font-weight:800}
+.report-card strong{font-size:16px}
+.report-card small{color:var(--muted);min-height:35px}
+.report-card>span:last-child{color:var(--accent-soft);font-size:12px;font-weight:700;margin-top:6px}
+
+.modal-backdrop{position:fixed;inset:0;background:#03070cc9;display:grid;place-items:center;padding:20px;z-index:5}
+.hidden{display:none!important}
+.modal{position:relative;background:var(--surface);border:1px solid var(--line2);border-radius:13px;width:min(520px,100%);padding:27px;box-shadow:0 20px 70px var(--shadow)}
+.modal-close{position:absolute;right:12px;top:8px;background:transparent;color:var(--muted);border:0;font-size:27px;cursor:pointer}
+.modal h2{margin:0 0 7px}
+.modal .description{margin:0 0 20px;color:var(--muted);line-height:1.45}
+.form-grid{display:grid;gap:13px}
+.form-grid label{display:grid;gap:6px;color:var(--ink2);font-size:12px;font-weight:700}
+.form-grid input{border:1px solid var(--line2);background:var(--surface3);color:var(--ink);border-radius:7px;padding:10px;font:inherit}
+.form-grid small{font-weight:400;color:var(--muted)}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:21px}
+
+.toast{position:fixed;right:25px;bottom:25px;background:#d7f5e9;color:#123629;padding:12px 16px;border-radius:8px;font-weight:700;box-shadow:0 8px 30px var(--shadow);z-index:10}
+.toast.error{background:#ffe1e6;color:#762434}
+
+@media(max-width:1000px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .dashboard-grid{grid-template-columns:1fr}
+  .report-grid{grid-template-columns:1fr}
+  .sidebar{width:70px;padding:23px 9px}
+  .brand>span:nth-child(2),.nav-item{font-size:0}
+  .brand{justify-content:center;padding:0}
+  .nav-item{padding:12px;text-align:center}
+  .nav-item span{font-size:18px;width:auto}
+  .sidebar-footer{font-size:0;justify-content:center}
+  .main{margin-left:70px;width:calc(100% - 70px);padding:24px}
+  .top-actions #liveClock{display:none}
+}
+@media(max-width:620px){
+  .main{padding:18px 14px}
+  .topbar{align-items:flex-start}
+  .top-actions{gap:4px}
+  .topbar h1{font-size:21px}
+  .metrics{grid-template-columns:1fr 1fr;gap:9px}
+  .metric-card{padding:13px;min-height:130px}
+  .metric-card strong{font-size:24px}
+  .status-banner .banner-right{display:none}
+  .filter-group{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .section-actions{align-items:stretch;gap:10px;flex-direction:column}
+  .report-hero{padding:23px}
+  .report-seal{display:none}
+  .session-badge{display:none}
+}
+
+.angle-fieldset{border:1px solid var(--line2);border-radius:8px;margin:2px 0 0;padding:13px}
+.angle-fieldset legend{padding:0 6px;color:var(--ink2);font-size:12px;font-weight:700}
+.angle-fieldset legend span{color:var(--accent-soft);font-weight:600;margin-left:6px}
+.angle-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid .angle-upload{background:var(--surface3);border:1px solid var(--line2);border-radius:7px;gap:4px;padding:11px;display:flex;flex-direction:column}
+.angle-upload strong{color:var(--ink);font-size:12px}
+.angle-upload small{min-height:30px;line-height:1.35;color:var(--muted)}
+.form-grid .angle-upload input{padding:7px;font-size:11px;width:100%}
+@media(max-width:620px){.angle-grid{grid-template-columns:1fr}}
+
+/* --- session badge, geofence metrics, and schedule table (v2) --- */
+.session-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line2);color:var(--ink2);font-size:11px;font-weight:700;letter-spacing:.3px}
+.session-badge .role{color:var(--accent-soft);font-size:10px;letter-spacing:.6px}
+.zone-chips{display:flex;flex-wrap:wrap;gap:5px}
+.zone-chip{background:var(--accent-bg);color:var(--accent-soft);border-radius:5px;padding:3px 7px;font-size:11px;font-weight:700}
+.muted-cell{color:var(--muted)}
+.admin-only.hidden{display:none!important}
+
+/* --- event log snapshot thumbnails + lightbox (v2.1) --- */
+.thumb-button{background:var(--surface3);border:1px solid var(--line2);border-radius:6px;padding:0;width:52px;height:38px;overflow:hidden;cursor:pointer;display:block}
+.thumb-button:hover{border-color:var(--accent)}
+.thumb{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-empty{color:var(--muted)}
+.snapshot-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:4px}
+.snapshot-block small{display:block;color:var(--muted);font-weight:700;margin-bottom:6px;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+.snapshot-full{width:100%;border-radius:8px;border:1px solid var(--line2);display:block;background:var(--surface3)}
+
+/* --- theme toggle --- */
+.theme-toggle{display:inline-flex;gap:2px;background:var(--surface2);border:1px solid var(--line2);border-radius:8px;padding:2px}
+.theme-toggle-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:11px;padding:7px 12px;border-radius:6px;cursor:pointer}
+.theme-toggle-btn:hover{color:var(--ink)}
+.theme-toggle-btn.active{background:var(--active-bg);color:var(--ink)}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>Sign in | VisionGuard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script>try{var t=localStorage.getItem('visionguardTheme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <style>
+    .login-shell{min-height:100vh;display:grid;place-items:center;padding:24px}
+    .login-card{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:32px;box-shadow:0 24px 70px var(--shadow)}
+    .login-brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.6px;margin-bottom:26px}
+    .login-brand small{display:block;font-size:8px;letter-spacing:1.25px;color:var(--muted);margin-top:2px;font-weight:600}
+    .login-card h1{font-size:20px;margin:0 0 6px}
+    .login-card .description{color:var(--muted);margin:0 0 22px;line-height:1.45}
+    .login-card .primary{width:100%;padding:12px}
+    .login-error{display:none;margin:0 0 16px;padding:11px 13px;border-radius:8px;background:var(--red-bg);border:1px solid var(--red);color:var(--red);font-size:13px;line-height:1.4}
+    .login-error.visible{display:block}
+    .login-foot{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.5}
+    .field-hint{font-weight:400;color:var(--muted);font-size:11px}
+  </style>
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">VG</span>
+        <span>Vision<span style="color:var(--accent)">Guard</span><small>SECURITY OPERATIONS</small></span>
+      </div>
+
+      <h1>Sign in</h1>
+      <p class="description">Authorised personnel only. Sessions expire automatically and every sign-in attempt is recorded.</p>
+
+      <p class="login-error" id="loginError" role="alert" aria-live="assertive"></p>
+
+      <form class="form-grid" id="loginForm" autocomplete="on" novalidate>
+        <label>
+          Username
+          <input name="username" id="username" type="text" required minlength="3" maxlength="64"
+                 pattern="[A-Za-z0-9_.\-]+" autocomplete="username" autocapitalize="none"
+                 spellcheck="false" autofocus>
+          <span class="field-hint">Letters, digits, and . _ - only</span>
+        </label>
+        <label>
+          Password
+          <input name="password" id="password" type="password" required maxlength="256"
+                 autocomplete="current-password">
+        </label>
+        <div class="form-actions" style="justify-content:stretch">
+          <button class="primary" type="submit" id="submitButton">Sign in</button>
+        </div>
+      </form>
+
+      <p class="login-foot">
+        CPBM VisionGuard &middot; Unauthorised access to this system is prohibited and monitored.
+      </p>
+    </section>
+  </main>
+
+  <script src="/static/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VisionGuard | Security Operations</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2">
+  <script>try{var t=localStorage.getItem('visionguardTheme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body class="booting">
+  <div id="bootLoading"><span>Loading…</span></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">VG</span><span>Vision<span>Guard</span><small>SECURITY OPERATIONS</small></span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span>Overview</button>
+        <button class="nav-item" data-view="events"><span>◷</span>Event log</button>
+        <button class="nav-item" data-view="cameras"><span>▣</span>Cameras</button>
+        <button class="nav-item" data-view="employees"><span>♙</span>Employees</button>
+        <button class="nav-item" data-view="schedules"><span>◱</span>Zones &amp; shifts</button>
+        <button class="nav-item" data-view="reports"><span>▤</span>Reports</button>
+        <button class="nav-item hidden" data-view="enroll"><span>✚</span>Enroll</button>
+      </nav>
+      <div class="sidebar-footer"><span class="pulse"></span><span id="sidebarHealth">Checking system…</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="breadcrumb">CONTROL CENTER</p><h1 id="pageTitle">Security overview</h1></div>
+        <div class="top-actions"><span id="liveClock"></span><span id="sessionBadge" class="session-badge hidden"></span><div class="theme-toggle" role="group" aria-label="Theme"><button class="theme-toggle-btn" data-theme-choice="light">Light</button><button class="theme-toggle-btn" data-theme-choice="dark">Dark</button></div><button class="icon-button" id="settingsButton" aria-label="API settings">⚙</button><button class="secondary hidden" id="logoutButton">Sign out</button><button class="primary" id="refreshButton">↻ Refresh</button></div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="status-banner"><span class="live-dot"></span><span><strong>Live monitoring</strong><small id="liveBannerText">Connecting to system…</small></span><span class="banner-right" id="bannerCameras">— cameras configured</span></div>
+        <div class="metrics">
+          <article class="metric-card"><div class="metric-icon blue">♙</div><p>Enrolled employees</p><strong id="metricEmployees">—</strong><small>Active identity profiles</small></article>
+          <article class="metric-card"><div class="metric-icon green">▣</div><p>Active cameras</p><strong id="metricCameras">—</strong><small id="metricCamerasSub">of — configured</small></article>
+          <article class="metric-card"><div class="metric-icon orange">◷</div><p>Events today</p><strong id="metricEvents">—</strong><small id="metricEventsSub">— recognized</small></article>
+          <article class="metric-card alert-card"><div class="metric-icon red">!</div><p>Unknown detections</p><strong id="metricUnknown">—</strong><small id="metricUnknownSub">— alerts triggered</small></article>
+          <article class="metric-card"><div class="metric-icon orange">◱</div><p>Geofence violations</p><strong id="metricGeofence">—</strong><small>Zone &amp; shift breaches today</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel camera-panel"><div class="panel-header"><div><h2>Camera fleet</h2><p>Real-time connection status</p></div><button class="text-button" data-goto="cameras">Manage cameras →</button></div><div class="camera-list" id="dashboardCameras"><div class="empty">Loading cameras…</div></div></section>
+          <section class="panel activity-panel"><div class="panel-header"><div><h2>Recent activity</h2><p>Latest recognition events</p></div><button class="text-button" data-goto="events">View all →</button></div><div class="activity-list" id="recentEvents"><div class="empty">Loading events…</div></div></section>
+        </div>
+      </section>
+
+      <section class="view" id="eventsView">
+        <div class="section-actions"><div class="filter-group"><select id="eventTypeFilter"><option value="">All event types</option><option value="UNKNOWN_PERSON_DETECTED">Unknown persons</option><option value="EMPLOYEE_RECOGNIZED">Recognized employees</option><option value="UNAUTHORIZED_ZONE">Unauthorized zone</option><option value="EMPLOYEE_OUT_OF_HOURS_ZONE">Off-hours zone</option><option value="EMPLOYEE_MISSING_FROM_ZONE">Missing from zone</option><option value="CAMERA_OFFLINE">Camera offline</option></select><select id="eventStatusFilter"><option value="">All statuses</option><option value="NEW">New</option><option value="ALERTED">Alerted</option><option value="REVIEWED">Reviewed</option><option value="RESOLVED">Resolved</option></select></div><button class="secondary admin-only" id="eventAcknowledgeAll" data-admin-only>Acknowledge all</button><button class="secondary" id="eventRefresh">↻ Refresh events</button></div>
+        <section class="panel table-panel"><div class="panel-header"><div><h2>Event log</h2><p id="eventCount">Loading…</p></div></div><div class="table-wrap"><table><thead><tr><th>Snapshot</th><th>Time</th><th>Camera</th><th>Detection</th><th>Identity</th><th>Confidence</th><th>Status</th><th></th></tr></thead><tbody id="eventsTable"></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="camerasView">
+        <div class="section-actions"><p class="section-intro">Add and monitor RTSP camera streams.</p><button class="primary" id="addCameraButton">+ Add camera</button></div><div class="camera-grid" id="camerasGrid"></div>
+      </section>
+
+      <section class="view" id="employeesView">
+        <div class="section-actions"><p class="section-intro">Enrolled face profiles used for on-site recognition.</p><button class="primary" id="enrollButton">+ Enroll employee</button></div><section class="panel table-panel"><div class="panel-header"><div><h2>Employee directory</h2><p id="employeeCount">Loading…</p></div></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Profile added</th><th>Status</th><th></th></tr></thead><tbody id="employeesTable"></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="schedulesView">
+        <div class="section-actions"><p class="section-intro">Shift hours and assigned camera zones used by the geofence policy engine.</p><button class="primary" id="addScheduleButton">+ Assign zone &amp; shift</button></div><section class="panel table-panel"><div class="panel-header"><div><h2>Zone assignments</h2><p id="scheduleCount">Loading…</p></div></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Shift</th><th>Days</th><th>Lunch</th><th>Assigned cameras</th><th></th></tr></thead><tbody id="schedulesTable"></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="reportsView">
+        <div class="report-hero"><div><p class="eyebrow">REPORTING CENTER</p><h2>Security activity reports</h2><p>Generate a concise PDF summary of recognition events, unknown detections, alerts, and camera activity.</p></div><div class="report-seal">VG<br><small>REPORTS</small></div></div>
+        <div class="report-grid"><button class="report-card" data-period="daily"><span class="period-icon">24</span><strong>Daily report</strong><small>Last 24 hours of security activity</small><span>Generate PDF →</span></button><button class="report-card" data-period="weekly"><span class="period-icon">7D</span><strong>Weekly report</strong><small>Rolling seven-day operational summary</small><span>Generate PDF →</span></button><button class="report-card" data-period="monthly"><span class="period-icon">30</span><strong>Monthly report</strong><small>Rolling 30-day security record</small><span>Generate PDF →</span></button></div>
+      </section>
+
+      <section class="view" id="enrollView">
+        <div id="enrollViewContent"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>
