@@ -1,3 +1,14 @@
 ﻿venv/
 __pycache__/
 *.pyc
+
+# Secrets: keep only .env.example in git
+.env
+.env.*
+!.env.example
+
+# Runtime data: face images, CCTV snapshots, reports, logs
+storage/
+
+# OS files
+.DS_Store
